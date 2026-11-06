@@ -11,18 +11,27 @@ public class Entity {
     protected double y;
     protected int width;
     protected int height;
+    protected int maskx;
+    protected int masky;
+    protected int maskw;
+    protected int maskh;
     protected BufferedImage sprite;
 
     public static BufferedImage chao = Game.spritesheet.getSprite(0, 0, 16, 16);
     public static BufferedImage chaoGRAMA = Game.spritesheet.getSprite(16, 0, 16, 16);
     public static BufferedImage grama = chaoGRAMA;
     public static BufferedImage empty = Game.spritesheet.getSprite(16, 32, 16, 16);
+    public static BufferedImage ceu = Game.spritesheet.getSprite(16, 32, 16, 16);
 
     public Entity(int x, int y, int width, int height, BufferedImage sprite){
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
+        this.maskx = 0;
+        this.masky = 0;
+        this.maskw = width;
+        this.maskh = height;
         this.sprite = sprite;
     }
 

@@ -7,7 +7,9 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import Entidades.Ceu;
 import Entidades.Entity;
+import Entidades.Solido;
 import main.Game;
 
 public class Mundo {
@@ -35,10 +37,16 @@ public class Mundo {
                         Game.player.setY(y*16);
                     }else if(pixelAtual == 0xFF663931) {
                         //chao
-                        tiles[x + (y * WIDTH)] = new Chao(x*16, y*16, Entity.chao);
+                        Solido solido = new Solido(x*16, y*16, 16, 16, Entity.chao);
+                        Game.entities.add(solido);
                     }else if(pixelAtual == 0xFF8F974A) {
                         //chaoGrama
-                        tiles[x + (y * WIDTH)] = new Chao(x*16, y*16, Entity.chaoGRAMA);
+                        Solido solido = new Solido(x*16, y*16, 16, 16, Entity.chaoGRAMA);
+                        Game.entities.add(solido);
+                    }else if(pixelAtual == 0xFF004eff) {
+                        // Ceu
+                        Ceu ceu = new Ceu(x*16, y*16, Entity.ceu);
+                        Game.entities.add(ceu);
                     }else if(pixelAtual == 0xFFFFFFFF) {
                         //empty
                         tiles[x + (y * WIDTH)] = new Empty(x*16, y*16, Entity.empty);

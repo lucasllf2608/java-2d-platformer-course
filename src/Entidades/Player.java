@@ -1,6 +1,7 @@
 package Entidades;
 
 import java.awt.Graphics;
+import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
 import Mundo.Camera;
@@ -10,6 +11,7 @@ public class Player extends Entity{
 
 
 	public boolean right, left, up, down;
+	public boolean isJump = false;
 	public double speed = 1.0;
 
 	public int direita=1, esquerda=0;
@@ -39,17 +41,23 @@ public class Player extends Entity{
 	
 	public void tick() {
 		movimentacao=0;
-		if(right) {
+
+		if(!colisao((int)x, (int)(y + 2)) && isJump == false){
+			y+=2;
+		}
+
+		if(right && !colisao((int)(x + speed), (int)y)) {
 			x+=speed;
 			movimentacao=1;
 			direcaoAtual=direita;
 		}
-		if(left) {
+		if(left && !colisao((int)(x - speed), (int)y)) {
 			x-=speed;
 			movimentacao=1;
 			direcaoAtual=esquerda;
 		}
-			
+
+		/*	
 		if(up) {
 			y-=speed;	
 			movimentacao=1;
@@ -57,7 +65,7 @@ public class Player extends Entity{
 		if(down) {
 			y+=speed;
 			movimentacao=1;
-		}
+		}   */
 		
 
 
@@ -75,6 +83,22 @@ public class Player extends Entity{
 			Camera.x = Camera.clamp(this.getX() - (Game.WIDTH / 2), 0, Game.mundo.WIDTH * 16 - Game.WIDTH);
 			Camera.y = Camera.clamp(this.getY() - (Game.HEIGHT / 2), 0, Game.mundo.HEIGHT * 16 - Game.HEIGHT);
 	}
+
+
+	public boolean colisao(int nextx, int nexty){
+		Rectangle player = new Rectangle(nextx + maskx, nexty + masky, maskw, maskh);
+		for(int i=0; i<Game.entities.size(); i++){
+			Entity tempEntity = Game.entities.get(i);
+			if(tempEntity instanceof Solido){
+				Rectangle solido = new Rectangle(tempEntity.getX(), tempEntity.getY(), tempEntity.getWidth(), tempEntity.getHeight());
+				if(player.intersects(solido)){
+					return true;
+				}
+			}
+		}
+ 		return false;
+	}
+
 
 	public void render(Graphics g) {
 		if(direcaoAtual==direita && movimentacao==1) {

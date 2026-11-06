@@ -34,7 +34,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 	private static int SCALE = 4;
 
 	private BufferedImage fundo;
-	public List<Entity> entities = new ArrayList<>();
+	public static List<Entity> entities = new ArrayList<>();
 	public static Spritesheet spritesheet;
 	public static Mundo mundo;
 	public static Player player;

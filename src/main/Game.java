@@ -39,12 +39,14 @@ public class Game extends Canvas implements Runnable, KeyListener{
 	public static Mundo mundo;
 	public static Player player;
 
+	public UserInterface ui;
+
 	public Game(){
 		addKeyListener(this);
 		this.setPreferredSize(new Dimension(WIDTH*SCALE, HEIGHT*SCALE));
 		initFrame();
+		ui = new UserInterface();
 		fundo = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
-		
 		// Aula: fundo preto no buffer. Depois descomente para usar a imagem.
 		// try {
 		// 	fundo = ImageIO.read(new File("src/res/fundo.jpg"));
@@ -117,6 +119,9 @@ public class Game extends Canvas implements Runnable, KeyListener{
 			Entity entity = entities.get(i);
 			entity.render(g);
 		}
+
+		ui.render(g);
+		
 		g.dispose();
 		
 		g = buffer.getDrawGraphics();

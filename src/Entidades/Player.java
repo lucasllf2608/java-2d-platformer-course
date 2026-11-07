@@ -13,6 +13,7 @@ public class Player extends Entity{
 	public boolean right, left, up, down;
 	public boolean isJump = false;
 	public double speed = 1.0;
+	public static double life = 100, maxLife = 100;
 
 	public int direita=1, esquerda=0;
 	public int direcaoAtual= direita;

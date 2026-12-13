@@ -7,8 +7,10 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import Entidades.Cenoura;
 import Entidades.Ceu;
 import Entidades.Entity;
+import Entidades.Inimigo;
 import Entidades.Solido;
 import main.Game;
 
@@ -47,6 +49,14 @@ public class Mundo {
                         // Ceu
                         Ceu ceu = new Ceu(x*16, y*16, Entity.ceu);
                         Game.entities.add(ceu);
+                    }else if(pixelAtual == 0xFFEB8931) {
+                        //cenoura
+                        Cenoura cenoura = new Cenoura(x*16, y*16, Entity.cenoura);
+                        Game.entities.add(cenoura);
+                    }else if(pixelAtual == 0xFFF61600) {
+                        //inimigo
+                        Inimigo inimigo = new Inimigo(x*16, y*16, 16, 16, Entity.inimigo);
+                        Game.entities.add(inimigo);
                     }else if(pixelAtual == 0xFFFFFFFF) {
                         //empty
                         tiles[x + (y * WIDTH)] = new Empty(x*16, y*16, Entity.empty);

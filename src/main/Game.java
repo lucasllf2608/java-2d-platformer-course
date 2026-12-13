@@ -8,11 +8,15 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
+import Entidades.Ceu;
 import Entidades.Entity;
 import Entidades.Player;
 import Mundo.Mundo;
@@ -34,12 +38,20 @@ public class Game extends Canvas implements Runnable, KeyListener{
 	private static int SCALE = 4;
 
 	private BufferedImage fundo;
+	private BufferedImage imagemFundo;
 	public static List<Entity> entities = new ArrayList<>();
 	public static Spritesheet spritesheet;
 	public static Mundo mundo;
 	public static Player player;
 
+
+    public static List<Ceu> ceuvetor = new ArrayList<>();
+	public static Spritesheet ceu;
+
+
 	public UserInterface ui;
+	private Musica musicaFase1;
+	private static final String MUSICA_FASE_1 = "src/res/town.mp3";
 
 	public Game(){
 		addKeyListener(this);
@@ -47,12 +59,11 @@ public class Game extends Canvas implements Runnable, KeyListener{
 		initFrame();
 		ui = new UserInterface();
 		fundo = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
-		// Aula: fundo preto no buffer. Depois descomente para usar a imagem.
-		// try {
-		// 	fundo = ImageIO.read(new File("src/res/fundo.jpg"));
-		// } catch (IOException e) {
-		// 	e.printStackTrace();
-		// }
+		try {
+			imagemFundo = ImageIO.read(new File("src/res/fundo02.png"));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
     entities = new ArrayList<>();
 	spritesheet = new Spritesheet("src/res/spriteSheet-course.png");
@@ -83,11 +94,16 @@ public class Game extends Canvas implements Runnable, KeyListener{
 	public synchronized void start() {
 		gameThread = new Thread(this);
 		isRunning = true;
+		musicaFase1 = new Musica();
+		musicaFase1.tocarEmLoop(MUSICA_FASE_1);
 		gameThread.start();	
 	}
 
 	public synchronized void stop() {
 		isRunning = false;
+		if (musicaFase1 != null) {
+			musicaFase1.parar();
+		}
 		try {
 			gameThread.join();
 		} catch (InterruptedException e) {
@@ -110,8 +126,12 @@ public class Game extends Canvas implements Runnable, KeyListener{
 			return;
 		}
 		Graphics g = fundo.getGraphics();
-		g.setColor(Color.BLACK);
-		g.fillRect(0, 0, WIDTH, HEIGHT);
+		if(imagemFundo != null) {
+			g.drawImage(imagemFundo, 0, 0, null);
+		} else {
+			g.setColor(Color.BLACK);
+			g.fillRect(0, 0, WIDTH, HEIGHT);
+		}
 
 		mundo.render(g);
 
@@ -121,7 +141,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 		}
 
 		ui.render(g);
-		
+
 		g.dispose();
 		
 		g = buffer.getDrawGraphics();
@@ -176,7 +196,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 
 	@Override
 	public void keyPressed(KeyEvent e) {
-		if(e.getKeyCode() == KeyEvent.VK_W){
+		if(e.getKeyCode() == KeyEvent.VK_SPACE){
 			player.up= true;
 		} else if(e.getKeyCode() == KeyEvent.VK_A){
 			player.left= true;
@@ -189,7 +209,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 
 	@Override
 	public void keyReleased(KeyEvent e) {
-			if(e.getKeyCode() == KeyEvent.VK_W){
+			if(e.getKeyCode() == KeyEvent.VK_SPACE){
 			player.up= false;
 		} else if(e.getKeyCode() == KeyEvent.VK_A){
 			player.left= false;

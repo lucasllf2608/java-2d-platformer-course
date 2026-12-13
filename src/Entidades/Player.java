@@ -23,6 +23,10 @@ public class Player extends Entity{
 	public BufferedImage[] playerRight;
 	public BufferedImage[] playerLeft;
 
+	public int jumpFrames = 0;
+	public int jumpHeight = 32;
+	public boolean podePular = true;
+
 	public Player(int x, int y, int width, int height, BufferedImage sprite) {
 		super(x, y, width, height, sprite);
 
@@ -45,6 +49,24 @@ public class Player extends Entity{
 
 		if(!colisao((int)x, (int)(y + 2)) && isJump == false){
 			y+=2;
+		}
+
+		if(up && podePular && isJump == false && colisao((int)x, (int)(y + 2))){
+			isJump = true;
+			podePular = false;
+			jumpFrames = 0;
+		}
+		if(!up){
+			podePular = true;
+		}
+
+		if(isJump){
+			if(jumpFrames < jumpHeight && !colisao((int)x, (int)(y - 2))){
+				y -= 2;
+				jumpFrames += 2;
+			}else{
+				isJump = false;
+			}
 		}
 
 		if(right && !colisao((int)(x + speed), (int)y)) {

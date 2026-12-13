@@ -23,6 +23,10 @@ public class Entity {
     public static BufferedImage empty = Game.spritesheet.getSprite(16, 32, 16, 16);
     public static BufferedImage ceu = Game.spritesheet.getSprite(16, 32, 16, 16);
 
+    public static BufferedImage inimigo = Game.spritesheet.getSprite(112, 0, 16, 16);
+    public static BufferedImage cenoura = Game.spritesheet.getSprite(112, 16, 16, 16);
+    
+
     public Entity(int x, int y, int width, int height, BufferedImage sprite){
         this.x = x;
         this.y = y;
